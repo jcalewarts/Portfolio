@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width">
+            <title>Vintage National Parks | Jacob Calewarts</title>
+
+        <!--custom stylesheet-->
+        <link rel="stylesheet" href="lib/scrollmap.css">
+        <!--custom stylesheet-->
+        <link rel="stylesheet" href="css/style.css">
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet"> 
+
+    </head>
+
+    <body>
+        <div class="content">
+            <nav class="portfolio-return" aria-label="Portfolio"><a href="../../vintage-map.html">← Back to portfolio</a></nav>
+            <header class="opening">
+                <h1>Vintage National Parks</h1>
+                <p class="author">Jacob Calewarts</p>
+                <p class="introduction">I designed this interactive map using a vintage Yellowstone National Park poster as my color reference. I used flat shapes, muted greens, and slate-blue water to echo the poster's printed look. As you zoom in, labels, roads, and dashed trails add detail while the palette stays consistent.</p>
+            </header>
+            <!-- Original poster images are shown in fitted CSS crops. -->
+            <section class="inspiration-section" aria-label="Design inspiration">
+                <div class="poster-grid" role="group" aria-label="Three vintage National Park Service posters">
+                    <div class="poster-crop yellowstone-poster" role="img" aria-label="Vintage Yellowstone National Park poster"></div>
+                    <div class="poster-crop grandcanyon-poster" role="img" aria-label="Vintage Grand Canyon National Park poster"></div>
+                    <div class="poster-crop zion-poster" role="img" aria-label="Vintage Zion National Park poster"></div>
+                </div>
+                <p>I used all three posters as references for the flat shapes and lettering, and sampled the colors from the Yellowstone poster. Cream land, slate-blue water, and muted greens create larger blocks of color. The labels use simple sans-serif lettering, and the forest patches add texture. At closer zoom levels, solid roads and thin dashed trails make the map easier to read.</p>
+            </section>
+
+            <!--background images with text scrolling over them (sidecar)-->
+            <div class="scroll-container">    
+                <!--background images-->
+                <div class="background-item">
+                    <img src="assets/yellowstone.png" data-slide="1" class="fill" alt="Custom map centered on Yellowstone National Park">
+                    <img src="assets/grandcanyon.png" data-slide="2" class="fill hidden" alt="Custom map of the Grand Canyon">
+                    <img src="assets/everglades.png" data-slide="3" class="fill hidden" alt="Custom map of Everglades National Park">
+                    <img src="assets/acadia.png" data-slide="4" class="fill hidden" alt="Custom map of Acadia National Park">
+                </div>
+                <!--foreground text blocks-->
+                <div class="foreground-item">
+                    <div class="row">
+                        <div class="center background-transparent rounded">
+                            <p class="no-margin">Slate-blue water makes Yellowstone Lake stand out against the muted green forest.</p>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="center background-transparent rounded">
+                            <p class="no-margin">The thin blue line traces the Colorado River through the canyon.</p>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="center background-transparent rounded">
+                            <p class="no-margin">Slate-blue coastal water contrasts with the muted greens of the wetlands.</p>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="center background-transparent rounded">
+                            <p class="no-margin">Slate-blue bays define the jagged shoreline and islands around Mount Desert Island.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="center-wide">
+                    <!-- Slideshow container -->
+                    <div class="slideshow-container">
+                        <!--slideshow content goes here-->
+                        <div class="slide">
+                            <img src="assets/globe.png" alt="Global view of the custom Mapbox map">
+                            <p class="caption">Cream land and slate-blue oceans create the broad blocks of color that carry the poster style at the global scale.</p>
+                        </div>
+                        <div class="slide">
+                            <img src="assets/western.png" alt="Regional map of the western United States">
+                            <p class="caption">As you zoom in, major roads and park areas start to give Yellowstone regional context.</p>
+                        </div>
+                        <div class="slide">
+                            <img src="assets/yellowstone.png" alt="Custom map centered on Yellowstone National Park">
+                            <p class="caption">Muted green forest patches add texture, while slate-blue water makes Yellowstone Lake the focal point.</p>
+                        </div>
+                        <div class="slide">
+                            <img src="assets/geyser.png" alt="Detailed map of Geyser Hill">
+                            <p class="caption">Thin dashed paths become visible around Geyser Hill. Thicker solid lines distinguish roads, and the Firehole River keeps the same slate blue.</p>
+                        </div>
+                        <!-- Next and previous buttons -->
+                        <button class="prev" type="button" aria-label="Previous map view">&#10094;</button>
+                        <button class="next" type="button" aria-label="Next map view">&#10095;</button>
+
+                        <!-- The dots/circles -->
+                        <div class="slideshow-dots">
+                            <button class="dot" id="1" type="button" aria-label="Map view 1"></button>
+                            <button class="dot" id="2" type="button" aria-label="Map view 2"></button>
+                            <button class="dot" id="3" type="button" aria-label="Map view 3"></button>
+                            <button class="dot" id="4" type="button" aria-label="Map view 4"></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="center-wide">
+                    <iframe class="map-frame" title="Interactive vintage national parks Mapbox map" loading="lazy" src="https://api.mapbox.com/styles/v1/jcalewarts/cmwmohjrp00nd01s41puifb7d.html?title=view&access_token=pk.eyJ1IjoiamNhbGV3YXJ0cyIsImEiOiJjbXdtbmo5MDUwMTR6MnpvczB3MzdnbDA4In0.XeBPgrsUaeNoBrULIMMEMg&zoomwheel=true&fresh=true#0/0/0"></iframe>
+                </div>
+            </div>
+
+            <!--credits-->
+            <div class="row no-margin">
+                <div class="center">
+                    <div class="credits">
+                        <p><b>Credits:</b></p>
+                        <p>Map created with Mapbox Studio</p>
+                        <p>Data from OpenStreetMap</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <!--external scripts-->
+        <script type="text/javascript" src="lib/scrollmap.js"></script>
+    </body>
+</html>
